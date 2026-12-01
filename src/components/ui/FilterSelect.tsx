@@ -30,13 +30,13 @@ export function FilterSelect({
       onChange={(e) =>
         onFilterChange(column, e.target.value === "" ? null : e.target.value)
       }
-      className="rounded-lg border border-line px-3 py-2 text-sm normal-case font-normal outline-none focus:border-border sm:w-56"
+      className="border-0 bg-transparent px-3 py-2 text-xs font-semibold uppercase tracking-wide outline-none cursor-pointer focus:border-border sm:w-56"
     >
       <option value="">{placeholder}</option>
       {finalOptions &&
         finalOptions.map((ops) => (
           <option key={ops} value={ops}>
-            {ops}
+            {`${placeholder} (${ops})`}
           </option>
         ))}
     </select>

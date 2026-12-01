@@ -5,6 +5,7 @@ import type { FilterRule, ModuleFilters, ModuleRow } from "@/types";
 import { Badge } from "./Badge";
 import { fmt } from "@/lib/utils";
 import { FilterSelect } from "./FilterSelect";
+import { VerifikatorCell } from "./VerifikatorCell";
 
 interface DataTableProps {
   cols: string[];
@@ -119,7 +120,15 @@ export function DataTable({
                       key={c}
                       className="whitespace-nowrap px-4 py-3 text-ink"
                     >
-                      {c === statusKey ? (
+                      {c === "Nama Verifikator" ? (
+                        <VerifikatorCell
+                          lembagaId={String(row["LPK UUID"])}
+                          verifikatorId={row["Verifikator ID"] as string | null}
+                          verifikatorNama={
+                            row["Nama Verifikator"] as string | null
+                          }
+                        />
+                      ) : c === statusKey ? (
                         <Badge status={String(row[c])} />
                       ) : typeof row[c] === "number" ? (
                         fmt(row[c] as number)

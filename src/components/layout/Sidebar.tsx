@@ -112,6 +112,17 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             </li>
           </ul>
 
+          <div>
+            {role === "admin" && (
+              <NavItem
+                to="/verifikator"
+                label="Daftar Verifikator"
+                icon={LayoutDashboard}
+                end
+              />
+            )}
+          </div>
+
           <div className="mb-2 mt-4 px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-[#5c6fa0]">
             Modul
           </div>

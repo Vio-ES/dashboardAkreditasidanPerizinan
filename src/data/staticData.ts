@@ -774,6 +774,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
       "Provinsi",
       "Tahun Akreditasi",
       "Status",
+      "Nama Verifikator",
     ],
     statusKey: "Status",
     icon: "FileText",
