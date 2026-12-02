@@ -32,7 +32,7 @@ export function FilterSelect({
       }
       className="border-0 bg-transparent px-3 py-2 text-xs font-semibold uppercase tracking-wide outline-none cursor-pointer focus:border-border sm:w-56"
     >
-      <option value="">{placeholder}</option>
+      <option value="">{`${placeholder} (Semua)`}</option>
       {finalOptions &&
         finalOptions.map((ops) => (
           <option key={ops} value={ops}>

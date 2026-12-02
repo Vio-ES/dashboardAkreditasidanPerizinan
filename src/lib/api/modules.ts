@@ -58,6 +58,8 @@ const FILTERS_BY_KEY: Record<string, FilterRule[] | undefined> = {
       options: STATUS_AKREDITASI_LEMBAGA_OPTIONS,
     },
     { column: "Tahun Akreditasi", label: "Tahun Akreditasi" },
+    { column: "Provinsi", label: "Provinsi" },
+    { column: "Jenis Lembaga", label: "Jenis Lembaga" },
   ],
 };
 

@@ -131,7 +131,8 @@ export function DataTable({
                       ) : c === statusKey ? (
                         <Badge status={String(row[c])} />
                       ) : typeof row[c] === "number" ? (
-                        fmt(row[c] as number)
+                        //fmt(row[c] as number
+                        String(row[c])
                       ) : (
                         String(row[c])
                       )}
