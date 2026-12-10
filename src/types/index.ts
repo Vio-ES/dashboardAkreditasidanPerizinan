@@ -33,6 +33,19 @@ export interface ModuleFilterss {
 
 export type ModuleFilters = Record<string, string | number | null>;
 
+export type JenisLayanan =
+  | "Akreditasi Baru"
+  | "Reakreditasi"
+  | "Penambahan Program";
+export type TahapPengajuan =
+  | "Verifikasi"
+  | "Asesmen"
+  | "Review"
+  | "Menunggu Keputusan"
+  | "Selesai";
+export type StatusPengajuan = "Belum Dimulai" | "Sedang Berproses" | "Selesai";
+export type PeranPenugasan = "Ketua" | "Anggota";
+
 export type PeriodKey =
   | "mei2026"
   | "apr2026"
@@ -138,16 +151,47 @@ export interface DashboardDataLembaga {
   GrafikGabunganRow: Record<string, number>[];
 }
 
+// --- Tipe Data Pengajuan ---
+export interface PengajuanItem {
+  id: string;
+  kode_pengajuan: string;
+  lpk_uuid: string;
+  jenis_layanan: JenisLayanan;
+  tahap: TahapPengajuan;
+  status: StatusPengajuan;
+  tanggal_ajuan: string;
+  sla_deadline: string | null;
+  created_at: string;
+
+  lpk_bersih: {
+    vin: string;
+    nama_lembaga: string;
+  } | null;
+}
+
+export interface Penugasan {
+  id: string;
+  pengajuan_id: string;
+  asesor_id: string;
+  tanggal_penugasan: string;
+  status: StatusPengajuan;
+  peran: PeranPenugasan;
+}
+
+export interface PenugasanWithAsesor extends Penugasan {
+  asesor: { nama: string } | null;
+}
+
 // --- Tipe Data Tabel Penugasan Aktif Asesor ---
 export interface PenugasanItem {
   no: number;
   kodePenugasan: string;
   lpk: string;
-  jenisLayanan: "Akreditasi Baru" | "Reakreditasi" | "Penambahan Program";
-  tahap: "Verifikasi" | "Asesmen" | "Review" | "Menunggu Keputusan";
+  jenisLayanan: JenisLayanan;
+  tahap: TahapPengajuan;
   tglPenugasan: string;
   sla: string;
-  status: "Belum Dimulai" | "Sedang Berproses" | "Selesai";
+  status: StatusPengajuan;
 }
 
 // --- Tipe Data Agenda Kalender Asesor ---
@@ -226,6 +270,8 @@ export type ModuleRow = Record<string, string | number>;
 
 export interface ModuleDefinition {
   key: string;
+  idKey?: string;
+  detailKey?: string;
   navLabel: string;
   title: string;
   sub: string;

@@ -96,6 +96,8 @@ export function ModulePage() {
         <DataTable
           cols={data.cols}
           rows={data.rows}
+          idKey={data.idKey}
+          detailKey={data.detailKey}
           statusKey={data.statusKey}
           moduleKey={key}
           filterRules={data.filterRules}

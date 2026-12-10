@@ -763,6 +763,8 @@ type DefWithoutCount = Omit<ModuleDefinition, "count">;
 const DEFINITIONS_BASE: DefWithoutCount[] = [
   {
     key: "mod-lpk",
+    idKey: "LPK UUID",
+    detailKey: "mod-lpk",
     navLabel: "Daftar Lembaga",
     title: "Daftar Lembaga",
     sub: "Daftar seluruh lembaga pelatihan yang masuk ke sistem.",
@@ -782,7 +784,9 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-pengajuan",
+    idKey: "id",
     navLabel: "Pengajuan Akreditasi",
+    detailKey: "mod-pengajuan",
     title: "Pengajuan Akreditasi",
     sub: "Daftar seluruh pengajuan akreditasi yang masuk ke sistem.",
     addLabel: "Pengajuan Baru",
@@ -800,6 +804,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-verifikasi",
+    idKey: "id",
     navLabel: "Verifikasi",
     title: "Verifikasi Dokumen",
     sub: "Status verifikasi kelengkapan dokumen pengajuan.",
@@ -817,6 +822,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-asesmen",
+    idKey: "id",
     navLabel: "Asesmen",
     title: "Asesmen Lapangan",
     sub: "Pelaksanaan dan hasil asesmen lapangan LPK.",
@@ -829,13 +835,16 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   {
     key: "mod-penugasan",
     navLabel: "Penugasan Asesor",
+    idKey: "ID Pengajuan",
+    detailKey: "mod-pengajuan",
     title: "Penugasan Asesor",
     sub: "Alokasi asesor untuk setiap pengajuan yang lolos verifikasi.",
     addLabel: "Penugasan Asesor",
     cols: [
-      "ID Pengajuan",
+      "Kode Pengajuan",
       "Nama LPK",
       "Asesor Ditugaskan",
+      "Peran Asesor",
       "Tanggal Penugasan",
       "Status",
     ],
@@ -845,6 +854,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-review",
+    idKey: "id",
     navLabel: "Review",
     title: "Review Hasil Asesmen",
     sub: "Peninjauan hasil asesmen sebelum keputusan akhir.",
@@ -856,6 +866,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-keputusan",
+    idKey: "id",
     navLabel: "Keputusan",
     title: "Keputusan Akreditasi",
     sub: "Keputusan akhir status akreditasi lembaga.",
@@ -873,6 +884,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-sertifikat",
+    idKey: "id",
     navLabel: "Sertifikat",
     title: "Sertifikat Akreditasi",
     sub: "Daftar sertifikat akreditasi yang telah diterbitkan.",
@@ -890,6 +902,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-pembiayaan",
+    idKey: "id",
     navLabel: "Pembiayaan",
     title: "Pembiayaan Akreditasi",
     sub: "Rincian sumber dan status pembiayaan pengajuan akreditasi.",
@@ -901,6 +914,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-monitoring",
+    idKey: "LPK UUID",
     navLabel: "Monitoring & SLA",
     title: "Monitoring & SLA",
     sub: "Pemantauan tenggat waktu (SLA) tiap tahapan proses akreditasi.",
@@ -918,6 +932,7 @@ const DEFINITIONS_BASE: DefWithoutCount[] = [
   },
   {
     key: "mod-laporan",
+    idKey: "id",
     navLabel: "Laporan & Analitik",
     title: "Laporan & Analitik",
     sub: "Ringkasan performa akreditasi per wilayah dan periode.",
