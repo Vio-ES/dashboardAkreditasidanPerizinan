@@ -58,6 +58,8 @@ const FILTERS_BY_KEY: Record<string, FilterRule[] | undefined> = {
       options: STATUS_AKREDITASI_LEMBAGA_OPTIONS,
     },
     { column: "Tahun Akreditasi", label: "Tahun Akreditasi" },
+    { column: "Provinsi", label: "Provinsi" },
+    { column: "Jenis Lembaga", label: "Jenis Lembaga" },
   ],
 };
 
@@ -170,12 +172,6 @@ export async function createModuleRow(
       `No writable table mapped for module "${key}" yet — add it to TABLE_BY_KEY.`,
     );
   }
-  // NOTE: payload here is whatever the "Tambah Data" form collects,
-  // keyed by the *view's* display column names (e.g. "Nama LPK").
-  // You'll want a small per-module mapper from display columns to
-  // real column/foreign-key values (e.g. looking up lpk_id from a
-  // chosen LPK name) before inserting — that logic belongs here,
-  // not in the UI component.
   const { error } = await supabase.from(table).insert(payload);
   if (error)
     throw new Error(`Failed to create row in ${table}: ${error.message}`);

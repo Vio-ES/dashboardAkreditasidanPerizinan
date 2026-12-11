@@ -13,6 +13,7 @@ import { LoadingPage } from "./pages/LoadingPage";
 import { ModuleDetailPage } from "./pages/ModuleDetailPage";
 import { UserContext } from "./lib/AuthContext";
 import { useRealtimeLembaga } from "./hooks/useRealtimeLembaga";
+import { VerifikatorPage } from "./pages/VerifikatorPage";
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -88,14 +89,16 @@ export default function App() {
         <Route element={<RequireAuth session={session} />}>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
-
-            <Route
-              path="/dashboardassesor"
-              element={<DashboardAssesorPage />}
-            />
+            {role === "asesor" && (
+              <Route
+                path="/dashboardassesor"
+                element={<DashboardAssesorPage />}
+              />
+            )}
             <Route path="/dashboardLPK" element={<DashboardLPK />} />
             <Route path="/modul/:key" element={<ModulePage />} />
             <Route path="/modul/:key/:id" element={<ModuleDetailPage />} />
+            <Route path="/verifikator" element={<VerifikatorPage />} />
           </Route>
         </Route>
       </Routes>

@@ -50,15 +50,15 @@ export function MapIndonesia({ dataProvinsi }: MapIndonesiaProps) {
             <path
               key={feature.properties?.PROVINSI}
               d={pathGenerator(feature) ?? ""}
-              onMouseMove={(e) =>
-                setChosen({
-                  name: namaKapital,
-                  count: jumlah,
-                  x: e.clientX,
-                  y: e.clientY,
-                })
-              }
-              onMouseLeave={() => setChosen(null)}
+              // onMouseMove={(e) =>
+              //   setChosen({
+              //     name: namaKapital,
+              //     count: jumlah,
+              //     x: e.clientX,
+              //     y: e.clientY,
+              //   })
+              // }
+              // onMouseLeave={() => setChosen(null)}
               fill={getColor(jumlah)}
               stroke="#000"
               strokeWidth={0.5}
@@ -85,12 +85,12 @@ export function MapIndonesia({ dataProvinsi }: MapIndonesiaProps) {
         </div>
       )}
       {chosen ? (
-        <div className="block md:hidden bg-slate-200 px-2 py-1 text-black rounded-lg pointer-events-none">
+        <div className="block md:hidden bg-slate-200 px-2 py-1 text-red rounded-lg pointer-events-none">
           <div className="font-semibold">{chosen.name}</div>
           <div> {chosen.count} lembaga</div>
         </div>
       ) : (
-        <div className="block md:hidden bg-slate-200 px-2 py-1 text-black text-center rounded-lg pointer-events-none">
+        <div className="block md:hidden bg-slate-200 px-2 py-1 text-blue text-center rounded-lg pointer-events-none">
           Tap provinsi untuk melihat jumlah
         </div>
       )}

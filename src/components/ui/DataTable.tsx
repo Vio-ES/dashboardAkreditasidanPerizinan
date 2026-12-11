@@ -5,10 +5,13 @@ import type { FilterRule, ModuleFilters, ModuleRow } from "@/types";
 import { Badge } from "./Badge";
 import { fmt } from "@/lib/utils";
 import { FilterSelect } from "./FilterSelect";
+import { VerifikatorCell } from "./VerifikatorCell";
 
 interface DataTableProps {
   cols: string[];
   rows: ModuleRow[];
+  idKey: string | undefined;
+  detailKey?: string;
   statusKey: string;
   moduleKey: string;
   filterRules: FilterRule[];
@@ -19,6 +22,8 @@ interface DataTableProps {
 export function DataTable({
   cols,
   rows,
+  idKey,
+  detailKey,
   statusKey,
   moduleKey,
   filterRules,
@@ -49,6 +54,7 @@ export function DataTable({
   // );
 
   // console.log(filterRules[1].column + "check");
+  // console.log("idKey:", idKey, "| kunci baris:", Object.keys(rows[0] ?? {}));
 
   return (
     <div className="rounded-card bg-card shadow-card">
@@ -109,20 +115,34 @@ export function DataTable({
               filtered.map((row, i) => (
                 <tr
                   key={i}
-                  onClick={() =>
-                    navigate(`/modul/${moduleKey}/${String(row["LPK UUID"])}`)
+                  onClick={
+                    idKey
+                      ? () =>
+                          navigate(
+                            `/modul/${detailKey ?? moduleKey}/${String(row[idKey])}`,
+                          )
+                      : undefined
                   }
-                  className="border-b border-line last:border-0 hover:bg-surface/60"
+                  className={`border-b border-line last:border-0 ${idKey ? `hover:bg-surface/60 cursor-pointer` : ``}`}
                 >
                   {cols.map((c) => (
                     <td
                       key={c}
                       className="whitespace-nowrap px-4 py-3 text-ink"
                     >
-                      {c === statusKey ? (
+                      {c === "Nama Verifikator" ? (
+                        <VerifikatorCell
+                          lembagaId={String(row["LPK UUID"])}
+                          verifikatorId={row["Verifikator ID"] as string | null}
+                          verifikatorNama={
+                            row["Nama Verifikator"] as string | null
+                          }
+                        />
+                      ) : c === statusKey ? (
                         <Badge status={String(row[c])} />
                       ) : typeof row[c] === "number" ? (
-                        fmt(row[c] as number)
+                        //fmt(row[c] as number
+                        String(row[c])
                       ) : (
                         String(row[c])
                       )}
